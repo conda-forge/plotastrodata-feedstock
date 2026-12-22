@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: plotastrodata
-  version: "1.13.6"
+  version: "1.14.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/plotastrodata-${{ version }}.tar.gz
-  sha256: 846978e7e69028a88b82677480bf07006ecbdaefd0b068cf35c423aa551ab673
+  sha256: c830200c5a9a968c16c1c0c2046d2f5177703d7f6b458442395e872c33d3bfd4
 
 build:
   noarch: python
