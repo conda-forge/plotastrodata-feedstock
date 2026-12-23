@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: plotastrodata
-  version: "1.14.0"
+  version: "1.14.1.post1"
 
 package:
   name: ${{ name|lower }}
@@ -10,12 +10,12 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/plotastrodata-${{ version }}.tar.gz
-  sha256: c830200c5a9a968c16c1c0c2046d2f5177703d7f6b458442395e872c33d3bfd4
+  sha256: 8039f589876164aa6ae91caabb982a4ce482069d7c08ab993fed2c0abe2debd9
 
 build:
-  noarch: python
-  script: python -m pip install . --no-deps --no-build-isolation -vv
   number: 0
+  script: python -m pip install . --no-deps --no-build-isolation -vv
+  noarch: python
 
 requirements:
   host:
@@ -43,10 +43,21 @@ tests:
   - python:
       imports:
         - plotastrodata
-        - plotastrodata.plot_utils
         - plotastrodata.analysis_utils
+        - plotastrodata.const_utils
+        - plotastrodata.coord_utils
+        - plotastrodata.ext_utils
+        - plotastrodata.fft_utils
         - plotastrodata.fits_utils
+        - plotastrodata.fitting_utils
+        - plotastrodata.grid_utils
+        - plotastrodata.los_utils
+        - plotastrodata.matrix_utils
+        - plotastrodata.noise_utils
+        - plotastrodata.other_utils
+        - plotastrodata.plot_utils
         - plotastrodata.pngpdf_utils
+        - plotastrodata.script_utils
       pip_check: true
       python_version:
         - ${{ python_min }}.*
